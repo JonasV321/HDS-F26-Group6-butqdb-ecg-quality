@@ -22,8 +22,7 @@ Quality classes: 1 = clean, 2 = noisy but QRS visible, 3 = unusable, 0 = not ann
 
 ## How our code gets the data
 
-- `Notebooks/butqdb.ipynb` downloads all files into `Notebooks/data/`.
-- `Notebooks/ECG_quality_Statistics.ipynb` streams the needed segments directly from PhysioNet with WFDB:
+Nothing is downloaded. Our notebooks stream only the segments they need directly from PhysioNet with WFDB:
 
 ```python
 import wfdb
