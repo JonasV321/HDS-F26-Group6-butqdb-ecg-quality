@@ -1,6 +1,7 @@
-# butqdb-ecg-quality
+# Quality assesment model trained on  butqdb-ecg quality labels
 
-HDS-F26 Group 6 — analysis of ECG signal quality in long-term wearable recordings from the Brno University of Technology ECG Quality Database (BUT QDB).
+This is repository is a project for Health_Data_Science_E26 SDU 2026, working on a model to assign quality labels based on ECG signal quality in long-term wearable recordings from the Brno University of Technology ECG Quality Database (BUT QDB).
+It aims to categorize ECG data-segments into useful data segments for further analysis and segments where the QRS complexes cannot be detected reliably and therefor the signal is unsuitable for analysis.
 
 ## Group members
 
@@ -8,15 +9,13 @@ HDS-F26 Group 6 — analysis of ECG signal quality in long-term wearable recordi
 - Jonas Visby Jensen
 - Jonas Corluy
 
-## Project status
+## Project definition
 
-Repository created in Lecture 1. Dataset changed from the Málaga treadmill CPET dataset to BUT QDB. Analysis scope not yet decided.
+Scope has been decided to be based on the research question: How strongly is movement correlated to poor quality of data, and can it be used in addition to the ECG data to effectively assign quality labels to the data. 
 
-Scope has been decided to be based on the research question: How strongly is movement correlated to poor quality of data, and can it be used in adition to the ecg data to effectively assign quality labels to the data. 
-
+Scope: 
 Create a model that can group ECG signal windows into good quality(Easily useable Q1 or Q2 annotation) and poor quality(not or barely useable data Q3 annotation)
-Compare our models predictions with the quality annotations from the dataset
-Filter or discard/annotate poor data.
+Compare Models based on purely ECG data and ECG + ACC data.
 Demonstrate the use of the resulting data
 
 
@@ -69,7 +68,7 @@ Record names are six digits: first three = subject ID, last three = measurement 
 
 ## Records used
 
-All 18 records are in scope at present; no subset has been selected yet. Any exclusion applied later will be recorded here, with its rationale, before it is implemented in code.
+All 18 records are in scope at present; no subset has been selected. Any exclusion applied later will be recorded here, with its rationale, before it is implemented in code.
 
 Known data issues affecting selection:
 
@@ -78,74 +77,3 @@ Known data issues affecting selection:
 - Water activities (showering, swimming) were avoided, so those conditions are not represented.
 - Small sample: 15 subjects, with repeated recordings from two of them. Splits must be done by subject, not by record, to avoid leakage.
 
-## Downloading the data
-
-Data files are not committed to this repository. They are downloaded into a local `data/` directory, which is git-ignored. Full download is ~4.2 GB.
-
-Install the client:
-
-```
-pip install wfdb pandas
-```
-
-Download one record (example):
-
-```python
-import wfdb
-
-rec = "100001"
-wfdb.dl_files(
-    db="butqdb/1.0.0",
-    dl_dir="data",
-    files=[
-        "subject-info.csv",
-        f"{rec}/{rec}_ECG.hea", f"{rec}/{rec}_ECG.dat",
-        f"{rec}/{rec}_ACC.hea", f"{rec}/{rec}_ACC.dat",
-        f"{rec}/{rec}_ANN.csv",
-    ],
-)
-```
-
-Full database:
-
-```
-wget -r -N -c -np https://physionet.org/files/butqdb/1.0.0/
-
-aws s3 sync --no-sign-request s3://physionet-open/butqdb/1.0.0/ ./data/
-```
-
-Or the 2.2 GB ZIP archive from the project page.
-
-## Loading
-
-```python
-import pandas as pd
-import wfdb
-
-rec = "100001"
-ecg = wfdb.rdrecord(f"data/{rec}/{rec}_ECG")   # ecg.p_signal, ecg.fs == 1000
-acc = wfdb.rdrecord(f"data/{rec}/{rec}_ACC")   # acc.p_signal (3 axes), acc.fs == 100
-ann = pd.read_csv(f"data/{rec}/{rec}_ANN.csv", header=None)
-subjects = pd.read_csv("data/subject-info.csv")
-```
-
-Consensus labels are in the last three annotation columns (`ann.iloc[:, 9:12]`).
-
-## Expected layout
-
-```
-.
-├── README.md
-├── .gitignore        # contains data/
-└── data/
-    ├── subject-info.csv
-    ├── RECORDS
-    ├── ANNOTATORS
-    ├── 100001/
-    │   ├── 100001_ECG.dat
-    │   ├── 100001_ECG.hea
-    │   ├── 100001_ACC.dat
-    │   ├── 100001_ACC.hea
-    │   └── 100001_ANN.csv
-    └── ...
-```
