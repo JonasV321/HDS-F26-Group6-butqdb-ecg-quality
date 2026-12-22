@@ -45,6 +45,16 @@ Run the following command in a terminal:
 
 `physionet download butqdb --version 1.0.0`
 
+** How our code gets the data**
+
+Nothing is downloaded. Our notebooks stream only the segments they need directly from PhysioNet with WFDB:
+
+```python
+import wfdb
+
+ecg = wfdb.rdrecord("100001_ECG", pn_dir="butqdb/100001", sampfrom=0, sampto=10000)
+```
+
 
 ## 4. Dataset Structure
 
