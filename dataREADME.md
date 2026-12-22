@@ -45,7 +45,7 @@ Run the following command in a terminal:
 
 `physionet download butqdb --version 1.0.0`
 
-** How our code gets the data**
+**How our code gets the data**
 
 Nothing is downloaded. Our notebooks stream only the segments they need directly from PhysioNet with WFDB:
 
