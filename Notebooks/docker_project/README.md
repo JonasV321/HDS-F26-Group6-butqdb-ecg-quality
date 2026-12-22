@@ -2,7 +2,7 @@
 
 ## Build and run commands
 ```bash
-cd docker_project
+cd Notebooks/docker_project
 docker build -t semester-project .
 docker run --rm semester-project
 ```
