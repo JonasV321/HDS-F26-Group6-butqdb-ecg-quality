@@ -99,7 +99,9 @@ Record names are six digits: first three = subject ID, last three = measurement 
 
 ## Records used
 
-All 18 records are in scope at present; no subset has been selected. Any exclusion applied later will be recorded here, with its rationale, before it is implemented in code.
+We use 15 records, one per subject: 100001, 103001, 104001, 105001, 111001, 113001, 114001, 115001, 118001, 121001, 122001, 123001, 124001, 125001 and 126001.
+ 
+Records 100002, 103002 and 103003 are excluded because they are repeated recordings of subjects 100 and 103.
 
 Known data issues affecting selection:
 
