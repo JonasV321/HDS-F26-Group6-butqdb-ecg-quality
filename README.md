@@ -22,6 +22,9 @@ Demonstrate the use of the resulting data
 workflow: Check data -> Train model based on ECG signal and annotations  -> test this model -> check if acc is correlated with poor quality -> train model on ECG signal, acc signal and annotations -> compare models
 
 ## Results
+
+01_baseline_model.ipynb was used for the initial ECG only model, and 02_quality_model.ipynb was used for the end work which included the acc only, early fusion and late fusion models. 02_quality_model.ipynb should therefore be viewed as the end-project code.
+
  
 Held-out test subjects 114, 124 and 125 (180 windows), threshold 0.50:
  
