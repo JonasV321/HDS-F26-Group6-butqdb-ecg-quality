@@ -21,6 +21,37 @@ Demonstrate the use of the resulting data
 
 workflow: Check data -> Train model based on ECG signal and annotations  -> test this model -> check if acc is correlated with poor quality -> train model on ECG signal, acc signal and annotations -> compare models
 
+## Results
+ 
+Held-out test subjects 114, 124 and 125 (180 windows), threshold 0.50:
+ 
+| Model | Accuracy | Sensitivity | Specificity | ROC-AUC |
+|---|---|---|---|---|
+| ECG only | 0.922 | 0.794 | 1.000 | 0.828 |
+| ACC only | 0.628 | 0.015 | 1.000 | 0.814 |
+| Early fusion (ECG + ACC) | 0.922 | 0.794 | 1.000 | 0.826 |
+| Late fusion (ECG + ACC) | 0.917 | 0.779 | 1.000 | 0.821 |
+ 
+Adding ACC did not improve detection of poor-quality windows.
+ 
+## Reproduce with Docker
+ 
+```bash
+git clone https://github.com/JonasV321/HDS-F26-Group6-butqdb-ecg-quality.git
+cd HDS-F26-Group6-butqdb-ecg-quality/Notebooks/docker_project
+docker build -t semester-project .
+docker run --rm semester-project
+```
+ 
+Expected output (early fusion model):
+ 
+```text
+Confusion Matrix on held-out test set:
+                  Predicted 0  Predicted 1
+Actual 0 (Clean)          112            0
+Actual 1 (Noisy)           14           54
+```
+
 ## Dataset
 
 **Title:** Brno University of Technology ECG Quality Database (BUT QDB)
